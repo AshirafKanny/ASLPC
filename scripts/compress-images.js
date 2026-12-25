@@ -4,9 +4,12 @@
 // Only files that are larger than MAX_BYTES or MAX_DIM are re-encoded, so
 // running it again does not keep re-compressing (and degrading) images that
 // are already web-sized. A result is only kept if it is smaller than the original.
-const sharp = require("sharp");
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const PUBLIC_DIR = path.join(__dirname, "..", "public");
 const MAX_DIM = 2400;

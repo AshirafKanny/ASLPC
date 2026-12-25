@@ -1,17 +1,24 @@
-import type { Metadata } from "next";
-import { NextStudio, metadata as studioMetadata } from "next-sanity/studio";
-import config from "../../../../sanity.config";
+"use client";
 
-// The Studio is a client-side app; its HTML shell never changes.
-export const dynamic = "force-static";
-
-export const metadata: Metadata = {
-  ...studioMetadata,
-  title: "ASLPC Studio",
-};
-
-export { viewport } from "next-sanity/studio";
+import { useEffect, useState, type ComponentType } from "react";
 
 export default function StudioPage() {
-  return <NextStudio config={config} />;
+  const [Studio, setStudio] = useState<ComponentType<{ config: unknown }> | null>(null);
+  const [config, setConfig] = useState<unknown>(null);
+
+  useEffect(() => {
+    Promise.all([
+      import("next-sanity/studio"),
+      import("../../../../sanity.config"),
+    ]).then(([studioModule, configModule]) => {
+      setStudio(() => studioModule.NextStudio as ComponentType<{ config: unknown }>);
+      setConfig(configModule.default);
+    });
+  }, []);
+
+  if (!Studio || !config) {
+    return <main className="min-h-screen bg-white p-6 text-sm text-ink">Loading ASLPC Studio…</main>;
+  }
+
+  return <Studio config={config} />;
 }

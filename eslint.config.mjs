@@ -7,6 +7,10 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Ignore generated vinext and Cloudflare build output so ESLint does not lint artifacts.
+    "dist/**",
+    ".vinext/**",
+    ".cloudflare/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
